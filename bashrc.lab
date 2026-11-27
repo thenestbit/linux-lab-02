@@ -1,0 +1,2 @@
+PS1='\t \u \w $ '
+alias greet='printf "Have a nice day, %s!\n" "$(whoami)"'

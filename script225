@@ -1,0 +1,22 @@
+#!/bin/bash
+
+missing=0
+for program in nano vi links; do
+    if ! command -v "$program" >/dev/null 2>&1; then
+        printf 'Программа %s не установлена.\n' "$program" >&2
+        missing=1
+    fi
+done
+(( missing == 0 )) || exit 1
+
+while true; do
+    printf '%s\n' '1. nano' '2. vi' '3. links' '4. Выход'
+    read -r -p 'Пункт: ' choice || exit 0
+    case $choice in
+        1) nano ;;
+        2) vi ;;
+        3) links ;;
+        4) exit 0 ;;
+        *) echo 'Выберите пункт от 1 до 4.' ;;
+    esac
+done

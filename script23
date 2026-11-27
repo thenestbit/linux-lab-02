@@ -1,0 +1,30 @@
+#!/bin/bash
+set -e
+
+if ! command -v bc >/dev/null 2>&1; then
+    echo 'Для расчёта требуется bc.' >&2
+    exit 1
+fi
+
+operations=100000
+multiply() {
+    bc >/dev/null <<BC
+scale=10
+for (i=0; i<$operations; i++) {
+    result = 1.2345678901 * 1.2345678901
+}
+BC
+}
+
+start=$(date +%s%N)
+multiply
+finish=$(date +%s%N)
+elapsed=$(( finish - start ))
+if (( elapsed <= 0 )); then
+    echo 'Не удалось измерить длительность.' >&2
+    exit 1
+fi
+
+printf 'Операций умножения: %s\n' "$operations"
+printf 'Время, с: %s\n' "$(bc <<< "scale=6; $elapsed/1000000000")"
+printf 'Оценка FLOPS: %s\n' "$(bc <<< "scale=2; $operations*1000000000/$elapsed")"

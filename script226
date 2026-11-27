@@ -1,0 +1,12 @@
+#!/bin/bash
+
+if (( $# != 3 )) || [[ ! $3 =~ ^[0-9]+$ ]]; then
+    echo 'Использование: script226 ФАЙЛ {h|t} ЧИСЛО' >&2
+    exit 2
+fi
+
+case $2 in
+    h) head -n "$3" -- "$1" 2>/dev/null ;;
+    t) tail -n "$3" -- "$1" 2>/dev/null ;;
+    *) echo 'Ключ должен быть h или t.' >&2; exit 2 ;;
+esac

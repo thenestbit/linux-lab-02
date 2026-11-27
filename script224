@@ -1,0 +1,14 @@
+#!/bin/bash
+
+count=0
+while IFS= read -r number || [[ -n $number ]]; do
+    if [[ ! $number =~ ^[+-]?[0-9]+$ ]]; then
+        printf 'Не целое число: %s\n' "$number" >&2
+        continue
+    fi
+
+    (( count += 1 ))
+    [[ $number == *[02468] ]] && break
+done
+
+printf '%d\n' "$count"

@@ -1,0 +1,16 @@
+#!/bin/bash
+set -o pipefail
+
+if (( $# != 3 )); then
+    echo 'Использование: script222 ЦЕЛОЕ ЦЕЛОЕ ЦЕЛОЕ' >&2
+    exit 2
+fi
+
+for number in "$@"; do
+    if [[ ! $number =~ ^[+-]?[0-9]+$ ]]; then
+        printf 'Не целое число: %s\n' "$number" >&2
+        exit 2
+    fi
+done
+
+printf '%s\n' "${@#+}" | LC_ALL=C sort -n | tail -n 1
